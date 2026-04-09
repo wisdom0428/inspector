@@ -218,6 +218,20 @@
       font-size: 13px;
       line-height: 1.5;
     }
+    .conditional-field {
+      margin-top: 6px;
+      display: none;
+    }
+    .conditional-field.open {
+      display: block;
+    }
+    .profile-block {
+      border: 1px solid #d9e5f3;
+      border-radius: 10px;
+      background: #fbfdff;
+      padding: 10px;
+      margin-top: 6px;
+    }
     .live-title {
       margin: 0 0 8px;
       font-size: 14px;
@@ -401,37 +415,123 @@
       <p class="report-title">판례기준 보고서 작성기</p>
       <div class="report-grid">
         <div>
-          <label class="report-label" for="reportSubject">사건명/보고서 제목</label>
-          <input id="reportSubject" type="text" placeholder="예: 2026년 4월 실업급여 부정수급 의심 건" />
-        </div>
-        <div>
           <label class="report-label" for="reportCategory">업무 분야</label>
           <select id="reportCategory">
             <option value="자동">자동판단(입력사실 기준)</option>
           </select>
         </div>
         <div>
-          <label class="report-label" for="reportTemplate">보고서 유형</label>
-          <select id="reportTemplate">
-            <option value="internal">내부결재용</option>
-            <option value="investigation">수사기관 통보용</option>
+          <label class="report-label" for="reportDocTitle">보고서 유형</label>
+          <select id="reportDocTitle">
+            <option value="내사보고">내사보고</option>
+            <option value="내사지휘건의서">내사지휘건의서</option>
           </select>
         </div>
         <div>
-          <label class="report-label" for="reportAmount">부정수급액(원)</label>
-          <input id="reportAmount" type="text" inputmode="numeric" placeholder="예: 4,800,000" />
-        </div>
-        <div>
-          <label class="report-label" for="reportDate">작성일</label>
-          <input id="reportDate" type="date" />
+          <label class="report-label">보고자</label>
+          <div class="report-grid" style="grid-template-columns: 1fr 1fr; gap: 8px;">
+            <input id="reportReporterRole" type="text" value="고용보험수사관" readonly />
+            <input id="reportReporterName" type="text" placeholder="이름 입력" />
+          </div>
         </div>
         <div class="report-grid-full">
-          <label class="report-label" for="reportFacts">사실관계 요약</label>
+          <span class="report-label">판단 포인트 체크</span>
+          <div class="profile-block">
+            <div class="check-row" id="pointCheckContainer"></div>
+          </div>
+          <div class="profile-block" style="margin-top:8px;">
+            <div class="check-row">
+              <label class="check-item"><input id="flagDetected" type="checkbox" /> 적발</label>
+              <label class="check-item"><input id="flagSelfReported" type="checkbox" /> 자진신고</label>
+            </div>
+          </div>
+        </div>
+        <div class="report-grid-full">
+          <span class="report-label">피의자/피내사자 인적사항</span>
+          <div class="profile-block">
+            <div class="report-grid">
+              <div>
+                <label class="report-label" for="reportTargetName">피의자명</label>
+                <input id="reportTargetName" type="text" placeholder="예: 홍길동" />
+              </div>
+              <div>
+                <label class="report-label" for="reportTargetRrn">주민번호</label>
+                <input id="reportTargetRrn" type="text" placeholder="예: 900101-1234567" />
+              </div>
+              <div>
+                <label class="report-label" for="reportTargetAddress">주소</label>
+                <input id="reportTargetAddress" type="text" placeholder="예: 서울시 강남구 ..." />
+              </div>
+              <div>
+                <label class="report-label" for="reportTargetContact">연락처</label>
+                <input id="reportTargetContact" type="text" placeholder="예: 010-1234-5678" />
+              </div>
+              <div>
+                <label class="report-label" for="reportTargetJob">직업</label>
+                <input id="reportTargetJob" type="text" placeholder="예: 회사원" />
+              </div>
+            </div>
+          </div>
+          <span class="report-label" style="margin-top:8px;">공모여부</span>
+          <div class="profile-block" style="margin-top:4px;">
+            <label class="check-item"><input id="conspiracyToggle" type="checkbox" /> 해당</label>
+          </div>
+          <div id="conspiratorField" class="conditional-field">
+            <span class="report-label">공모자 인적사항</span>
+            <div class="profile-block">
+              <div class="report-grid">
+                <div>
+                  <label class="report-label" for="reportConspiratorName">피의자명</label>
+                  <input id="reportConspiratorName" type="text" placeholder="예: 김OO" />
+                </div>
+                <div>
+                  <label class="report-label" for="reportConspiratorRrn">주민번호</label>
+                  <input id="reportConspiratorRrn" type="text" placeholder="예: 880202-2345678" />
+                </div>
+                <div>
+                  <label class="report-label" for="reportConspiratorAddress">주소</label>
+                  <input id="reportConspiratorAddress" type="text" placeholder="예: 경기도 성남시 ..." />
+                </div>
+                <div>
+                  <label class="report-label" for="reportConspiratorContact">연락처</label>
+                  <input id="reportConspiratorContact" type="text" placeholder="예: 010-9876-5432" />
+                </div>
+                <div>
+                  <label class="report-label" for="reportConspiratorJob">직업</label>
+                  <input id="reportConspiratorJob" type="text" placeholder="예: 사업주" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="report-grid-full">
+          <span class="report-label">행정처분</span>
+          <div class="profile-block">
+            <div class="report-grid">
+              <div>
+                <label class="report-label" for="reportDispositionName">처분명</label>
+                <select id="reportDispositionName">
+                  <option value="반환명령">반환명령</option>
+                  <option value="지급제한">지급제한</option>
+                </select>
+              </div>
+              <div>
+                <label class="report-label" for="reportLumpSumPledge">일시납확약여부</label>
+                <select id="reportLumpSumPledge">
+                  <option value="예">예</option>
+                  <option value="아니오">아니오</option>
+                </select>
+              </div>
+              <div>
+                <label class="report-label" for="reportAmount">부정수급액(원)</label>
+                <input id="reportAmount" type="text" inputmode="numeric" placeholder="예: 4,800,000" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="report-grid-full">
+          <label class="report-label" for="reportFacts">인정되는 사실</label>
           <textarea id="reportFacts" placeholder="조사로 확인된 사실관계를 입력하세요."></textarea>
-        </div>
-        <div class="report-grid-full">
-          <label class="report-label" for="reportEvidence">주요 증빙</label>
-          <textarea id="reportEvidence" placeholder="출근기록, 급여대장, 4대보험 자료, 진술서, 계좌내역 등"></textarea>
         </div>
         <div class="report-grid-full">
           <label class="report-label" for="reportSuspectStatement">피의자/피내사자 진술내용</label>
@@ -442,14 +542,12 @@
           <textarea id="reportEmployerStatement" placeholder="사업주 진술 요지를 입력하세요."></textarea>
         </div>
         <div class="report-grid-full">
-          <span class="report-label">판단 포인트 체크</span>
-          <div class="check-row">
-            <label class="check-item"><input id="flagConspiracy" type="checkbox" /> 사업주·근로자 공모 정황</label>
-            <label class="check-item"><input id="flagHiddenEmployment" type="checkbox" /> 취업/근로 사실 은폐</label>
-            <label class="check-item"><input id="flagFalseTraining" type="checkbox" /> 훈련·근로 허위기재</label>
-            <label class="check-item"><input id="flagLeaveNotContinuous" type="checkbox" /> 휴직 연속성(1개월) 미충족</label>
-            <label class="check-item"><input id="flagOverseas" type="checkbox" /> 해외체류/비동거 양육 쟁점</label>
-          </div>
+          <label class="report-label" for="reportEvidence">증빙 자료</label>
+          <textarea id="reportEvidence" placeholder="출근기록, 급여대장, 4대보험 자료, 진술서, 계좌내역 등"></textarea>
+        </div>
+        <div>
+          <label class="report-label" for="reportDate">작성일</label>
+          <input id="reportDate" type="date" />
         </div>
       </div>
       <div class="report-actions">
@@ -696,20 +794,33 @@
     const googleLawLink = document.getElementById('googleLawLink');
     const recentToggle = document.getElementById('recentToggle');
     const shiftToggle = document.getElementById('shiftToggle');
-    const reportSubject = document.getElementById('reportSubject');
+    const reportDocTitle = document.getElementById('reportDocTitle');
+    const reportReporterRole = document.getElementById('reportReporterRole');
+    const reportReporterName = document.getElementById('reportReporterName');
+    const reportTargetName = document.getElementById('reportTargetName');
+    const reportTargetRrn = document.getElementById('reportTargetRrn');
+    const reportTargetAddress = document.getElementById('reportTargetAddress');
+    const reportTargetContact = document.getElementById('reportTargetContact');
+    const reportTargetJob = document.getElementById('reportTargetJob');
     const reportCategory = document.getElementById('reportCategory');
-    const reportTemplate = document.getElementById('reportTemplate');
+    const reportDispositionName = document.getElementById('reportDispositionName');
+    const reportLumpSumPledge = document.getElementById('reportLumpSumPledge');
+    const pointCheckContainer = document.getElementById('pointCheckContainer');
     const reportAmount = document.getElementById('reportAmount');
     const reportDate = document.getElementById('reportDate');
     const reportFacts = document.getElementById('reportFacts');
     const reportEvidence = document.getElementById('reportEvidence');
     const reportSuspectStatement = document.getElementById('reportSuspectStatement');
     const reportEmployerStatement = document.getElementById('reportEmployerStatement');
-    const flagConspiracy = document.getElementById('flagConspiracy');
-    const flagHiddenEmployment = document.getElementById('flagHiddenEmployment');
-    const flagFalseTraining = document.getElementById('flagFalseTraining');
-    const flagLeaveNotContinuous = document.getElementById('flagLeaveNotContinuous');
-    const flagOverseas = document.getElementById('flagOverseas');
+    const conspiracyToggle = document.getElementById('conspiracyToggle');
+    const conspiratorField = document.getElementById('conspiratorField');
+    const reportConspiratorName = document.getElementById('reportConspiratorName');
+    const reportConspiratorRrn = document.getElementById('reportConspiratorRrn');
+    const reportConspiratorAddress = document.getElementById('reportConspiratorAddress');
+    const reportConspiratorContact = document.getElementById('reportConspiratorContact');
+    const reportConspiratorJob = document.getElementById('reportConspiratorJob');
+    const flagDetected = document.getElementById('flagDetected');
+    const flagSelfReported = document.getElementById('flagSelfReported');
     const generateReportBtn = document.getElementById('generateReportBtn');
     const copyReportBtn = document.getElementById('copyReportBtn');
     const resetReportBtn = document.getElementById('resetReportBtn');
@@ -719,6 +830,40 @@
     let activeCategory = '전체';
     let recentOnly = false;
     let shiftOnly = false;
+    const selectedPoints = new Set();
+
+    const POINT_OPTIONS = {
+      자동: [
+        { id: 'improper_claim', label: '수급부정' },
+        { id: 'fake_employment', label: '허위근로' },
+        { id: 'hidden_work', label: '수급중 근로/취업 은닉' },
+        { id: 'leave_work', label: '휴직 중 근로' },
+        { id: 'fraud_training', label: '부정훈련' },
+        { id: 'support_promotion', label: '고용촉진지원금' },
+        { id: 'support_maintenance', label: '고용유지지원금' },
+        { id: 'support_parental', label: '육아휴직등 지원금' }
+      ],
+      실업급여: [
+        { id: 'improper_claim', label: '수급부정' },
+        { id: 'fake_employment', label: '고용보험 허위취득' },
+        { id: 'hidden_work', label: '수급중 근로/취업 은닉' }
+      ],
+      기업지원금: [
+        { id: 'support_promotion', label: '고용촉진지원금' },
+        { id: 'support_maintenance', label: '고용유지지원금' },
+        { id: 'support_parental', label: '육아휴직등 지원금' }
+      ],
+      모성보호지원금: [
+        { id: 'leave_work', label: '휴직 중 근로' }
+      ],
+      직업능력개발: [
+        { id: 'fraud_training', label: '부정훈련' }
+      ],
+      '부정수급 공모 인정': [
+        { id: 'improper_claim', label: '수급부정' },
+        { id: 'fake_employment', label: '허위근로' }
+      ]
+    };
 
     function escapeRegExp(str) {
       return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -804,19 +949,43 @@
     }
 
     function initReportCategoryOptions() {
-      const unique = [...new Set(cases.map(item => item.category))];
+      const unique = [...new Set(cases.map(item => item.category))]
+        .filter(name => name !== '부정수급 공모 인정');
       unique.forEach(name => {
         const option = document.createElement('option');
         option.value = name;
         option.textContent = name;
         reportCategory.appendChild(option);
       });
+      renderPointOptions();
+    }
+
+    function getPointOptionsByCategory(category) {
+      return POINT_OPTIONS[category] || POINT_OPTIONS['자동'];
+    }
+
+    function renderPointOptions() {
+      const options = getPointOptionsByCategory(reportCategory.value);
+      const available = new Set(options.map(o => o.id));
+      [...selectedPoints].forEach(id => {
+        if (!available.has(id)) selectedPoints.delete(id);
+      });
+      pointCheckContainer.innerHTML = options.map(option => `
+        <label class="check-item">
+          <input type="checkbox" data-point-check="${option.id}" ${selectedPoints.has(option.id) ? 'checked' : ''} />
+          ${option.label}
+        </label>
+      `).join('');
     }
 
     function formatCurrency(value) {
       const num = Number(value);
       if (!Number.isFinite(num) || num <= 0) return "미상";
       return `${num.toLocaleString('ko-KR')}원`;
+    }
+
+    function formatProfileLine(profile) {
+      return `성명 ${profile.name}, 주민번호 ${profile.rrn}, 주소 ${profile.address}, 연락처 ${profile.contact}, 직업 ${profile.job}`;
     }
 
     function parseAmount(text) {
@@ -850,19 +1019,29 @@
           .forEach(item => addByCaseNo(item.caseNo));
       }
       if (payload.conspiracy) addByCaseNo("2013고합236");
-      if (payload.hiddenEmployment) {
+      if (payload.improperClaim) addByCaseNo("2020두31323");
+      if (payload.fakeEmployment) {
+        addByCaseNo("2013고합236");
+      }
+      if (payload.hiddenWork) {
         addByCaseNo("2020두31323");
         addByCaseNo("2018구합23680");
       }
-      if (payload.falseTraining) {
+      if (payload.fraudTraining) {
         addByCaseNo("2004두6105");
         addByCaseNo("2021두60960");
       }
-      if (payload.leaveNotContinuous) {
+      if (payload.supportPromotion) addByCaseNo("2018두63143");
+      if (payload.supportMaintenance) {
         addByCaseNo("2024두48893");
         addByCaseNo("2022누1277");
       }
-      if (payload.overseas) addByCaseNo("2015두51651");
+      if (payload.supportParental) addByCaseNo("2015두51651");
+      if (payload.leaveWork) {
+        addByCaseNo("2024두48893");
+        addByCaseNo("2022누1277");
+        addByCaseNo("2015두51651");
+      }
       if (matched.length === 0) {
         addByCaseNo("2020두31323");
         addByCaseNo("2018두63143");
@@ -875,19 +1054,44 @@
       criteria.push("거짓·부정한 방법 존재 여부(허위신고, 은폐, 허위서류 제출 등)");
       criteria.push("부정행위와 수급금 사이 인과관계 및 부정수급액 특정 가능성");
       if (payload.conspiracy) criteria.push("사업주·근로자 공모 성립 여부(공모 진술, 역할분담, 허위신고 관여)");
-      if (payload.leaveNotContinuous) criteria.push("휴직요건의 연속성(1개월 이상) 충족 여부");
-      if (payload.overseas) criteria.push("양육·수급요건 미충족과 부정수급(제재) 요건의 구별 적용");
-      if (payload.falseTraining) criteria.push("훈련 참여 실재성 및 허위기재·대리수강 여부");
+      if (payload.improperClaim) criteria.push("수급부정에 해당하는 적극적 기망행위 존재 여부");
+      if (payload.fakeEmployment) criteria.push("허위근로(가공근무·허위피보험자 등재) 여부");
+      if (payload.hiddenWork) criteria.push("수급 중 근로·취업 사실 은닉 여부");
+      if (payload.leaveWork) criteria.push("휴직 중 근로 제공 사실 및 휴직요건(연속성) 충족 여부");
+      if (payload.fraudTraining) criteria.push("훈련 참여 실재성 및 허위기재·대리수강 여부");
+      if (payload.supportPromotion) criteria.push("고용촉진지원금 지급요건(실업자성·프로그램 이수 등) 충족 여부");
+      if (payload.supportMaintenance) criteria.push("고용유지지원금 휴업·휴직 요건 및 부정수급액 산정 적정성");
+      if (payload.supportParental) criteria.push("육아휴직등 지원금 지급요건 충족 여부 및 부정수급 해당성");
+      if (payload.detected) criteria.push("행정기관 적발 건으로 고용보험법상 반환·추가징수 및 벌칙 규정 적용 가능성");
+      if (payload.selfReported) criteria.push("자진신고 건으로 감액·경감 가능 여부(고용보험법 및 하위규정 기준) 검토");
       return criteria;
+    }
+
+    function buildEmploymentInsuranceBasis(payload) {
+      const basis = [];
+      basis.push("고용보험법상 부정수급 반환명령·추가징수 및 지원제한 규정 적용 대상 여부를 우선 검토");
+      if (payload.detected) {
+        basis.push("적발 건은 고의성·반복성·조직성에 따라 고용보험법상 형사처벌 규정(벌칙) 검토를 병행");
+      }
+      if (payload.selfReported) {
+        basis.push("자진신고 건은 고용보험법 및 관련 규정의 감액·경감 기준 해당 여부를 사실관계와 시점 중심으로 판단");
+      }
+      return basis;
     }
 
     function buildRiskLevel(payload) {
       let score = 20;
       if (payload.conspiracy) score += 25;
-      if (payload.hiddenEmployment) score += 20;
-      if (payload.falseTraining) score += 18;
-      if (payload.leaveNotContinuous) score += 15;
-      if (payload.overseas) score += 10;
+      if (payload.improperClaim) score += 14;
+      if (payload.fakeEmployment) score += 20;
+      if (payload.hiddenWork) score += 18;
+      if (payload.fraudTraining) score += 18;
+      if (payload.leaveWork) score += 15;
+      if (payload.supportPromotion) score += 12;
+      if (payload.supportMaintenance) score += 14;
+      if (payload.supportParental) score += 12;
+      if (payload.detected) score += 8;
+      if (payload.selfReported) score -= 6;
       if (payload.amount >= 10000000) score += 12;
       else if (payload.amount >= 3000000) score += 8;
       const level = score >= 75 ? "높음" : score >= 45 ? "중간" : "낮음";
@@ -902,45 +1106,80 @@
         actions.push("사업주 공모 인정 가능성에 따라 연대책임 및 가중 추가징수(법정 한도) 검토");
         actions.push("고의·조직성 정황이 강하면 형사고발 병행 여부 검토");
       }
-      if (payload.leaveNotContinuous) actions.push("휴직 연속성 미충족 구간을 중심으로 지급요건 위반 범위 재산정");
-      if (payload.overseas) actions.push("수급요건 미충족과 부정수급 요건을 구별해 처분사유를 명확히 특정");
+      if (payload.leaveWork) actions.push("휴직 중 근로 확인 구간을 중심으로 지급요건 위반 범위를 재산정");
+      if (payload.fraudTraining) actions.push("훈련실시·출석·평가자료의 진정성 검증 후 환수·인정취소 병행 검토");
+      if (payload.supportPromotion) actions.push("고용촉진지원금은 실업자성·이수요건 충족 여부를 분리 점검");
+      if (payload.supportMaintenance) actions.push("고용유지지원금은 휴직요건과 실제 근로 제공 여부를 교차 검증");
+      if (payload.supportParental) actions.push("육아휴직등 지원금은 휴직 실재성 및 양육요건 관련 자료를 중점 확인");
+      if (payload.detected) actions.push("적발 경위·적발일시·적발근거 자료를 처분서와 고발검토서에 명확히 기재");
+      if (payload.selfReported) actions.push("자진신고 접수일·신고 내용·반환의사 등을 확인해 감경 가능성 별도 판단");
       if (riskLevel.level === "높음") actions.push("처분 전 법무검토 및 상급기관 사전협의 권고");
       return actions;
     }
 
     function generateReport() {
+      const targetProfile = {
+        name: reportTargetName.value.trim() || "미입력",
+        rrn: reportTargetRrn.value.trim() || "미입력",
+        address: reportTargetAddress.value.trim() || "미입력",
+        contact: reportTargetContact.value.trim() || "미입력",
+        job: reportTargetJob.value.trim() || "미입력"
+      };
+      const conspiratorProfile = {
+        name: reportConspiratorName.value.trim() || "미입력",
+        rrn: reportConspiratorRrn.value.trim() || "미입력",
+        address: reportConspiratorAddress.value.trim() || "미입력",
+        contact: reportConspiratorContact.value.trim() || "미입력",
+        job: reportConspiratorJob.value.trim() || "미입력"
+      };
       const payload = {
-        subject: reportSubject.value.trim() || "부정수급 의심사건 검토보고",
+        docTitle: reportDocTitle.value,
+        reporterRole: reportReporterRole.value || "고용보험수사관",
+        reporterName: reportReporterName.value.trim() || "미입력",
+        targetProfile,
         category: reportCategory.value,
-        template: reportTemplate.value,
+        dispositionName: reportDispositionName.value,
+        lumpSumPledge: reportLumpSumPledge.value,
         amount: parseAmount(reportAmount.value),
         date: reportDate.value || new Date().toISOString().slice(0, 10),
         facts: reportFacts.value.trim() || "사실관계 입력 필요",
         evidence: reportEvidence.value.trim() || "증빙 입력 필요",
         suspectStatement: reportSuspectStatement.value.trim() || "진술 입력 필요",
         employerStatement: reportEmployerStatement.value.trim() || "진술 입력 필요",
-        conspiracy: flagConspiracy.checked,
-        hiddenEmployment: flagHiddenEmployment.checked,
-        falseTraining: flagFalseTraining.checked,
-        leaveNotContinuous: flagLeaveNotContinuous.checked,
-        overseas: flagOverseas.checked
+        conspiratorProfile,
+        conspiracy: conspiracyToggle.checked,
+        improperClaim: selectedPoints.has('improper_claim'),
+        fakeEmployment: selectedPoints.has('fake_employment'),
+        hiddenWork: selectedPoints.has('hidden_work'),
+        leaveWork: selectedPoints.has('leave_work'),
+        fraudTraining: selectedPoints.has('fraud_training'),
+        supportPromotion: selectedPoints.has('support_promotion'),
+        supportMaintenance: selectedPoints.has('support_maintenance'),
+        supportParental: selectedPoints.has('support_parental'),
+        detected: flagDetected.checked,
+        selfReported: flagSelfReported.checked
       };
 
       const matched = collectMatchedCases(payload);
       const criteria = buildJudgmentCriteria(payload);
+      const lawBasis = buildEmploymentInsuranceBasis(payload);
       const risk = buildRiskLevel(payload);
       const actions = buildActionPlan(payload, risk);
       const references = matched.map(item => `- ${item.court} ${item.decisionDate} ${item.caseNo} ${item.caseName}`);
       const basis = matched.map(item => `- ${item.caseNo}: ${item.directionNote || item.point}`);
 
       const reportText = [
-        payload.template === "investigation"
+        payload.docTitle === "내사지휘건의서"
           ? [
               `문서명: 수사기관 통보서(부정수급 의심)`,
-              `사건명: ${payload.subject}`,
+              `내부제목: ${payload.docTitle}`,
+              `보고자: ${payload.reporterRole} ${payload.reporterName}`,
+              `피의자/피내사자 인적사항: ${formatProfileLine(payload.targetProfile)}`,
               `작성일: ${payload.date}`,
               `관련분야: ${payload.category}`,
-              `의심금액: ${formatCurrency(payload.amount)}`,
+              `행정처분: ${payload.dispositionName}`,
+              `일시납확약여부: ${payload.lumpSumPledge}`,
+              `부정수급액: ${formatCurrency(payload.amount)}`,
               ``,
               `1. 통보 취지`,
               `- 고용보험 관련 부정수급 의심행위에 대하여 형사책임 검토가 필요하여 통보함.`,
@@ -954,9 +1193,11 @@
               `4. 진술 요지`,
               `- 피의자/피내사자 진술: ${payload.suspectStatement}`,
               `- 사업주 진술: ${payload.employerStatement}`,
+              `- 공모 여부: ${payload.conspiracy ? `해당(공모자 인적사항: ${formatProfileLine(payload.conspiratorProfile)})` : "해당 없음"}`,
               ``,
               `5. 주요 쟁점 및 법적 판단근거`,
               ...criteria.map(line => `- ${line}`),
+              ...lawBasis.map(line => `- 고용보험법 반영: ${line}`),
               ...basis.map(line => line.replace('- ', '- 판례기준: ')),
               ``,
               `6. 참고 판례`,
@@ -968,10 +1209,14 @@
               `- 위 사실관계와 증빙을 바탕으로 관련 법조 위반 여부에 대한 수사 개시를 요청함.`
             ]
           : [
-              `제목: ${payload.subject}`,
+              `제목: ${payload.docTitle}`,
+              `보고자: ${payload.reporterRole} ${payload.reporterName}`,
+              `피의자/피내사자 인적사항: ${formatProfileLine(payload.targetProfile)}`,
               `작성일: ${payload.date}`,
               `업무분야: ${payload.category}`,
-              `의심금액: ${formatCurrency(payload.amount)}`,
+              `행정처분: ${payload.dispositionName}`,
+              `일시납확약여부: ${payload.lumpSumPledge}`,
+              `부정수급액: ${formatCurrency(payload.amount)}`,
               ``,
               `1. 사건 개요`,
               `${payload.facts}`,
@@ -982,9 +1227,11 @@
               `3. 진술 요지`,
               `- 피의자/피내사자 진술: ${payload.suspectStatement}`,
               `- 사업주 진술: ${payload.employerStatement}`,
+              `- 공모 여부: ${payload.conspiracy ? `해당(공모자 인적사항: ${formatProfileLine(payload.conspiratorProfile)})` : "해당 없음"}`,
               ``,
               `4. 판단기준(판례 기반)`,
               ...criteria.map(line => `- ${line}`),
+              ...lawBasis.map(line => `- 고용보험법 반영: ${line}`),
               ``,
               `5. 관련 판례`,
               ...references,
@@ -1109,24 +1356,55 @@
       }
     });
     resetReportBtn.addEventListener('click', () => {
-      reportSubject.value = '';
+      reportDocTitle.value = '내사보고';
+      reportReporterName.value = '';
+      reportTargetName.value = '';
+      reportTargetRrn.value = '';
+      reportTargetAddress.value = '';
+      reportTargetContact.value = '';
+      reportTargetJob.value = '';
       reportCategory.value = '자동';
-      reportTemplate.value = 'internal';
+      reportDispositionName.value = '반환명령';
+      reportLumpSumPledge.value = '예';
       reportAmount.value = '';
       reportFacts.value = '';
       reportEvidence.value = '';
       reportSuspectStatement.value = '';
       reportEmployerStatement.value = '';
-      flagConspiracy.checked = false;
-      flagHiddenEmployment.checked = false;
-      flagFalseTraining.checked = false;
-      flagLeaveNotContinuous.checked = false;
-      flagOverseas.checked = false;
+      conspiracyToggle.checked = false;
+      reportConspiratorName.value = '';
+      reportConspiratorRrn.value = '';
+      reportConspiratorAddress.value = '';
+      reportConspiratorContact.value = '';
+      reportConspiratorJob.value = '';
+      conspiratorField.classList.remove('open');
+      selectedPoints.clear();
+      flagDetected.checked = false;
+      flagSelfReported.checked = false;
+      renderPointOptions();
       reportOutput.textContent = '여기에 보고서가 생성됩니다.';
     });
 
     reportAmount.addEventListener('input', () => {
       reportAmount.value = formatAmountInput(reportAmount.value);
+    });
+    conspiracyToggle.addEventListener('change', () => {
+      conspiratorField.classList.toggle('open', conspiracyToggle.checked);
+      if (!conspiracyToggle.checked) {
+        reportConspiratorName.value = '';
+        reportConspiratorRrn.value = '';
+        reportConspiratorAddress.value = '';
+        reportConspiratorContact.value = '';
+        reportConspiratorJob.value = '';
+      }
+    });
+    reportCategory.addEventListener('change', renderPointOptions);
+    pointCheckContainer.addEventListener('change', (event) => {
+      const input = event.target.closest('[data-point-check]');
+      if (!input) return;
+      const key = input.getAttribute('data-point-check');
+      if (input.checked) selectedPoints.add(key);
+      else selectedPoints.delete(key);
     });
 
     reportDate.value = new Date().toISOString().slice(0, 10);
